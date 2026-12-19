@@ -11,11 +11,11 @@ const Navbar = () => {
 
   const [showMenu, setShowMenu] = useState(false)
 
-  const logout = () =>{
+  const logout = () => {
     setToken(false)
     localStorage.removeItem('token')
   }
-  
+
   return (
     <div className='flex items-center justify-between text-sm mb-5 border-b border-b-gray-400 '>
       <img onClick={() => navigate('/')} className='w-32 h-auto  cursor-pointer' src={assets.MediConnectLogo} alt="" />
@@ -36,6 +36,9 @@ const Navbar = () => {
           <li className='py-1'>CONTACT</li>
           <hr className='border-none outline-none h-0.5 bg-blue-500 w-3/5 m-auto hidden' />
         </NavLink>
+        <a href='/management/' className='text-blue-600 hover:text-blue-800'>
+          <li className='py-1'>DOCTOR / ADMIN LOGIN</li>
+        </a>
       </ul>
       <div className='flex items-center gap-4'>
         {
@@ -66,6 +69,11 @@ const Navbar = () => {
             <NavLink onClick={() => setShowMenu(false)} to='/doctors' ><p className='px-4 py-2 rounded inline-block'>ALL DOCTORS</p> </NavLink>
             <NavLink onClick={() => setShowMenu(false)} to='/about' ><p className='px-4 py-2 rounded inline-block'>ABOUT</p></NavLink>
             <NavLink onClick={() => setShowMenu(false)} to='/contact' ><p className='px-4 py-2 rounded inline-block'>CONTACT</p></NavLink>
+            <a href='/management/' className='text-blue-600'>
+              <p className='px-4 py-2 rounded inline-block'>
+                DOCTOR / ADMIN LOGIN
+              </p>
+            </a>
           </ul>
         </div>
       </div>
